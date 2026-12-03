@@ -4,12 +4,18 @@ import java.util.Arrays;
 
 public class Strings {
     public static void main(String[] args) {
-        // reverseString("CHANDRANI");
-        // palindrome("MADAM");
-        // anagram("CARE", "RACE");
-        // duplicates("JavaProgramming");
-        // reverseEachCharacterOfWord("Java Programming examples");
+        reverseString("CHANDRANI");
+        palindrome("MADAM");
+        anagram("CARE", "RACE");
+        duplicates("JavaProgramming");
+        reverseEachCharacterOfWord("Java Programming examples");
         reverseWords("This is reverse word program");
+        totalCharacters("SELENIUM TESTING");
+        vowelsAndConsonants("Telepathy umbrella");
+        upperLowerCase("CHanDRani PauL");
+        digitsSpecialchars("Test!@#$%123456789");
+        whiteSpace("Java Program Example New");
+        caseConversion("CHANDrani pAUL");
     }
 
     // 1 Reverse a string without built-in methods.
@@ -67,7 +73,7 @@ public class Strings {
         }
     }
 
-    // 5 Reverse each character of the word in a sentence.
+    // 5. Reverse each character of the word in a sentence.
     public static void reverseEachCharacterOfWord(String str) {
         System.out.println("Reverse each character of word: Java Programming example");
         String[] names = str.split(" ");
@@ -82,11 +88,104 @@ public class Strings {
 
     // 6. Reverse words in a sentence
     public static void reverseWords(String str) {
+        System.out.println("Reverse word in a sentence: This is reverse word program");
         String[] name = str.split(" ");
         for (int i = name.length - 1; i >= 0; i--) {
             System.out.print(name[i]);
             System.out.print(" ");
         }
+    }
+
+    // 7. Count the total number of characters
+    public static void totalCharacters(String str) {
+        int count = 0;
+        for (int i = 0; i < str.length(); i++) {
+            if (str.charAt(i) != ' ') {
+                count++;
+            }
+        }
+        System.out.println("Total characters: " + count);
+    }
+
+    // 8. Count vowels and consonants
+    public static void vowelsAndConsonants(String str) {
+        int vowel = 0;
+        int consonant = 0;
+        str = str.toLowerCase();
+        for (int i = 0; i < str.length(); i++) {
+            char input = str.charAt(i);
+            if (input >= 'a' && input <= 'z') {
+
+                if (input == 'a' || input == 'e' || input == 'i' || input == 'o' || input == 'u') {
+                    vowel++;
+                } else {
+                    consonant++;
+                }
+            }
+        }
+        System.out.println("Vowels: " + vowel);
+        System.out.println("Consonants: " + consonant);
+    }
+
+    // 9. Count uppercase and lowercase letters
+    public static void upperLowerCase(String str) {
+        int uppercase = 0;
+        int lowercase = 0;
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                lowercase++;
+            } else if (ch >= 'A' && ch <= 'Z') {
+                uppercase++;
+            }
+        }
+        System.out.println("Uppercase count: " + uppercase);
+        System.out.println("Lowercase count: " + lowercase);
+    }
+
+    // 10. Count digits and special characters
+    // (same logic can be used in upper and lowercase)
+    public static void digitsSpecialchars(String str) {
+        int digit = 0;
+        int special = 0;
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (Character.isDigit(ch)) {
+                digit++;
+            } else if (!Character.isWhitespace(ch) && !Character.isUpperCase(ch) && !Character.isLowerCase(ch)) {
+                special++;
+            }
+        }
+        System.out.println("Digits: " + digit);
+        System.out.println("Special character: " + special);
+    }
+
+    // 11. Remove all whitespaces from a string
+    public static void whiteSpace(String str) {
+        String result = "";
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (ch != ' ') {
+                result += ch;
+            }
+        }
+        System.out.println("Whitespace removed: " + result);
+    }
+
+    // 12. Convert lowercase to uppercase and vice versa
+    public static void caseConversion(String str) {
+        String result = "";
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                result += (char) (ch - 32);// ASCII diff upper(A-65) and lower(a-97) letters is 32
+            } else if (ch >= 'A' && ch <= 'Z') {
+                result += (char) (ch + 32);
+            } else {
+                result += ch;
+            }
+        }
+        System.out.println("Case conversion: " + result);
 
     }
 

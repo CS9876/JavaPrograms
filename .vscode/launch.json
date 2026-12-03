@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Collections",
+            "request": "launch",
+            "mainClass": "com.java.Collections",
+            "projectName": "programs"
+        },
+        {
+            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"
