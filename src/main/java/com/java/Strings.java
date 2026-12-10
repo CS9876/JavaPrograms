@@ -289,6 +289,4 @@ public class Strings {
         }
     }
 
-    // 18. Find the second repeated character
-
 }
