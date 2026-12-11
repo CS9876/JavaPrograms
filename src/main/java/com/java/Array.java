@@ -1,17 +1,25 @@
 package com.java;
 
-public class Arrays {
+import java.util.Arrays;
+
+public class Array {
     public static void main(String[] args) {
-        printAllArray();
-        sumOfArray();
-        averageOfArray();
-        largestElementOfArray();
-        smallestElementOfArray();
-        evenOddNumbersInArray();
-        linearSearch();
-        reverseNumberWithNewArray();
-        reverseNumberWithoutNewArray();
-        reverseStringWithoutNewArray();
+        // printAllArray();
+        // sumOfArray();
+        // averageOfArray();
+        // largestElementOfArray();
+        // smallestElementOfArray();
+        // evenOddNumbersInArray();
+        // linearSearch();
+        // reverseNumberWithNewArray();
+        // reverseNumberWithoutNewArray();
+        // reverseStringWithoutNewArray();
+        // ascSortWithoutBuiltInMethod();
+        // descSortWithoutBuiltInMethod();
+        // sortWithBuiltInMethod();
+        // secondLargetElementInArray();
+        // secondSmallestElementInArray();
+        // duplicatesInArray();
     }
 
     // 1. Print all array elements
@@ -131,7 +139,7 @@ public class Arrays {
         }
     }
 
-    // 11. Reverse an array of strings
+    // 10. Reverse an array of strings
     public static void reverseStringWithoutNewArray() {
         String[] groceries = { "Bread", "Milk", "Egg", "Coffee", "Cake" };
         int start = 0;
@@ -150,5 +158,104 @@ public class Arrays {
             ;
         }
     }
+
+    // 11. Sort array in ascending order (without built-in methods)
+    public static void ascSortWithoutBuiltInMethod() {
+        int[] arr = { 12, 43, 11, 29, 80, 45 };
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] > arr[j]) {
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        System.out.println("Array in ascending order: ");
+        for (int num : arr) {
+            System.out.println(num + " ");
+        }
+    }
+
+    // 12. Sort array in descending order
+    public static void descSortWithoutBuiltInMethod() {
+        int[] arr = { 12, 43, 11, 29, 80, 45 };
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] < arr[j]) {
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        System.out.println("Array in descending order: ");
+        for (int num : arr) {
+            System.out.println(num + " ");
+        }
+    }
+
+    // 13. Sort array using Arrays.sort()
+    public static void sortWithBuiltInMethod() {
+        int[] arr = { 12, 43, 11, 29, 80, 45 };
+        Arrays.sort(arr);
+        System.out.println(Arrays.toString(arr));
+    }
+
+    // 14. Find second-largest element
+    public static void secondLargetElementInArray() {
+        int[] arr = { 12, 43, 11, 29, 80, 45 };
+        int max = Integer.MIN_VALUE;
+        int secondmax = Integer.MIN_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] > max) {
+                secondmax = max;
+                max = arr[i];
+            } else if (arr[i] > secondmax && arr[i] != max) {
+                secondmax = arr[i];
+            }
+        }
+        System.out.println(secondmax);
+    }
+
+    // 15. Find second-smallest element
+    public static void secondSmallestElementInArray() {
+        int[] arr = { 12, 43, 11, 29, 80, 45 };
+        int min = Integer.MAX_VALUE;
+        int secondmin = Integer.MAX_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] < min) {
+                secondmin = min;
+                min = arr[i];
+            } else if (arr[i] < secondmin && arr[i] != min) {
+                secondmin = arr[i];
+            }
+        }
+        System.out.println(secondmin);
+    }
+
+    // 16. Find duplicate elements
+    public static void duplicatesInArray() {
+        int[] arr = { 12, 31, 66, 12, 88, 65 };
+        int count = 0;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                    System.out.println("Duplicate element is " + arr[i] + " and count is " + count);
+                    break;
+                }
+            }
+
+        }
+
+    }
+
+    /*
+     * Count frequency of each element
+     * Find unique elements
+     * Find the first repeating element
+     * Remove duplicate elements
+     */
 
 }
