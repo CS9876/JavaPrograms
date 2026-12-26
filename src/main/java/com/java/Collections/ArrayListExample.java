@@ -8,7 +8,7 @@ import java.util.ListIterator;
 // ArrayList, LinkedList, Vector
 public class ArrayListExample {
     public static void main(String[] args) {
-        examples();
+        listExample();
         aLElements();
         aLUsingLoop();
         aLAddUdateSpecificIndex();
@@ -26,7 +26,7 @@ public class ArrayListExample {
 
     }
 
-    public static void examples() {
+    public static void listExample() {
         ArrayList<String> a = new ArrayList<String>();
         a.add("java");
         a.add("data");
