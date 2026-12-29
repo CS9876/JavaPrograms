@@ -8,21 +8,21 @@ import java.util.ListIterator;
 // ArrayList, LinkedList, Vector
 public class ArrayListExample {
     public static void main(String[] args) {
-        listExample();
-        aLElements();
-        aLUsingLoop();
-        aLAddUdateSpecificIndex();
-        aLRemoveByIndexValue();
-        aLLargetSmallestElement();
-        aLReverse();
-        aLSecondLargest();
-        aLSecondSmallest();
-        aLDuplicate();
-        aLRemoveDuplicate();
-        aLRepeating();
-        aLNonRepeat();
-        aLEvenOdd();
-        aLSumAvg();
+        // listExample();
+        // aLAddElements();
+        // aLUsingLoop();
+        // aLAddUdateSpecificIndex();
+        // aLRemoveByIndexValue();
+        // aLLargetSmallestElement();
+        // aLReverse();
+        // aLSecondLargest();
+        // aLSecondSmallest();
+        // aLDuplicate();
+        // aLRemoveDuplicate();
+        // aLRepeating();
+        // aLNonRepeat();
+        // aLEvenOdd();
+        // aLSumAvg();
 
     }
 
@@ -45,7 +45,7 @@ public class ArrayListExample {
     }
 
     // 1. Create an ArrayList and add elements
-    public static void aLElements() {
+    public static void aLAddElements() {
         ArrayList<Integer> ar = new ArrayList<>();
         ar.add(10);
         ar.add(20);
@@ -109,17 +109,23 @@ public class ArrayListExample {
         }
         System.out.println("Largest element: " + max);
         System.out.println("Smallest element: " + min);
+        // System.out.println(ar.stream().mapToInt(e -> e).max().getAsInt());
+        // System.out.println(ar.stream().mapToInt(e -> e).min().getAsInt());
+        // System.out.println("Largest" + ar.stream().sorted((ele1, ele2) ->
+        // ele2.compareTo(ele1)).findFirst().get());
+        // System.out.println("Smallest" + ar.stream().sorted((ele1, ele2) ->
+        // ele1.compareTo(ele2)).findFirst().get());
     }
 
     // 6. Reverse an ArrayList without Collections.reverse()
     public static void aLReverse() {
         List<Integer> ar = new ArrayList<>(Arrays.asList(10, 20, 40, 60));
         System.out.println("Reverse of list: ");
-        // for (int num : ar) {
+        for (int num : ar) {
 
-        // System.out.println(num);
-        // }
-        ar.forEach(reverse -> System.out.println(reverse));
+            System.out.println(num);
+        }
+        // ar.forEach(reverse -> System.out.println(reverse));
 
     }
 
@@ -142,6 +148,7 @@ public class ArrayListExample {
         } else {
             System.out.println("Second largest element is: " + secondMax);
         }
+        // System.out.println(ar.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().get());
     }
 
     // 8. Find the second-smallest element
@@ -162,6 +169,8 @@ public class ArrayListExample {
         } else {
             System.out.println("Second smallest element is: " + secondMin);
         }
+        // System.out.println(ar.stream().sorted((e1, e2) ->
+        // e1.compareTo(e2)).skip(1).findFirst().get());
     }
 
     // 9. Find duplicate elements
@@ -191,7 +200,6 @@ public class ArrayListExample {
                     j--;
                 }
             }
-
         }
         System.out.println("After: " + ar);
     }
@@ -234,7 +242,7 @@ public class ArrayListExample {
 
     // 13. Count even and odd numbers
     public static void aLEvenOdd() {
-        List<Integer> ar = new ArrayList<>(Arrays.asList(10, 15, 20, 25, 30, 35));
+        List<Integer> ar = new ArrayList<>(Arrays.asList(10, 15, 20, 25, 30, 35, 37));
         int even = 0;
         int odd = 0;
         for (int num : ar) {
@@ -244,7 +252,8 @@ public class ArrayListExample {
                 odd++;
         }
         System.out.println("Odd: " + odd + " && " + "Even: " + even);
-
+        // System.out.println(ar.stream().filter(e -> e % 2 == 0).count());
+        // System.out.println(ar.stream().filter(e -> e % 2 != 0).count());
     }
 
     // 14. Find the sum and average of elements
@@ -257,10 +266,8 @@ public class ArrayListExample {
         avg = sum / ar.size();
         System.out.println("Sum: " + sum);
         System.out.println("Average: " + avg);
+        // System.out.println(ar.stream().mapToInt(e -> e).sum());
+        // System.out.println(ar.stream().mapToInt(e -> e).average().getAsDouble());
     }
-
-    /*
-     * Find common elements between two ArrayLists, frequency
-     */
 
 }
